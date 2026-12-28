@@ -1,41 +1,245 @@
 <!DOCTYPE html>
-<html>
-
-<head>
-
-<!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume Saya</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Alif 'Imran's Resume</title>
+  <!-- Google Fonts untuk tipografi yang moden -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      /* Latar belakang gradient moden */
+      background: radial-gradient(circle at top left, #1e293b, #0f172a 60%, #020617);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Hiasan cahaya latar (ambient glow) */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: rgba(56, 189, 248, 0.15);
+      filter: blur(100px);
+      border-radius: 50%;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: -1;
+    }
+
+    /* Header & Jam Digital */
+    .header {
+      width: 100%;
+      padding: 25px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: pulse 1.8s infinite;
+    }
+
+    #clock {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Kad Utama (Glassmorphism) */
+    .hero-card {
+      text-align: center;
+      padding: 60px 45px;
+      max-width: 650px;
+      width: 90%;
+      background: rgba(30, 41, 59, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      animation: fadeUp 0.9s ease-out;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      /* Efek teks gradient */
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: #cbd5e1;
+      margin-bottom: 35px;
+      line-height: 1.6;
+    }
+
+    /* Butang Interaktif */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.4);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 30px -5px rgba(56, 189, 248, 0.6);
+    }
+
+    .cta-btn span {
+      transition: transform 0.3s ease;
+    }
+
+    .cta-btn:hover span {
+      transform: translateX(5px);
+    }
+
+    /* Footer */
+    #footer {
+      width: 100%;
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #footer h5 {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #64748b;
+      letter-spacing: 0.5px;
+    }
+
+    /* Animasi */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .hero-card {
+        padding: 40px 25px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Kandungan asal page anda (Header, H2, Button, dll.) -->
-  <div class="header">
+  <!-- Header -->
+  <header class="header">
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      <span>Digital Portfolio</span>
+    </div>
+    <div id="clock">00:00:00</div>
+  </header>
 
-  </div>
+  <!-- Kandungan Utama -->
+  <main class="hero-card">
+    <p class="subtitle">Welcome to my portfolio</p>
+    <h1>Alif 'Imran's Resume</h1>
+    <p class="tagline">
+      Terokai profil, pengalaman, dan hasil kerja saya dengan lebih terperinci di halaman seterusnya.
+    </p>
+    <a href="home.html" class="cta-btn">
+      Click for more details <span>→</span>
+    </a>
+  </main>
 
-  <!-- 2. Panggil fail JavaScript sebelum penutup body -->
-  <script src="clock.js"></script>
+  <!-- Footer -->
+  <footer id="footer">
+    <h5>Copyright © Alif'ImranAzahari (2026/2027). All Rights Reserved.</h5>
+  </footer>
+
+  <!-- Script Jam Digital (Live Clock) -->
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString('ms-MY', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+      document.getElementById('clock').textContent = timeString;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
 </body>
-</html>
-
-<link rel="stylesheet" href="styles.css">
-  
-<body>
-
-<h1>Alif 'Imran's Resume</h1>
-
-<p><a href="home.html">Click for more details</a></P>
-
-</body>
-
-<div id="footer">
-  <h5>Copyright © Alif'ImranAzahari (2026/2027). All Rights Reserved.</h5>
-  </div>
-
-
 </html>
