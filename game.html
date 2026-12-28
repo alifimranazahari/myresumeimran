@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game | Muhammad Alif 'Imran</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. Bar Navigasi -->
+  <nav id="navbar">
+    <div class="nav-links">
+      <a href="home.html" data-key="nav_home">Home</a>
+      <a href="myresumeIndex.html" data-key="nav_about">About</a>
+      <a href="game.html" class="active" data-key="nav_game">Game</a>
+      <a href="labwork.html" data-key="nav_labwork">Labwork</a>
+      <a href="feedback.html" data-key="nav_feedback">Feedback</a>
+      <a href="gallery.html" data-key="nav_gallery">Gallery</a>
+    </div>
+  </nav>
+
+  <!-- 2. Jam Live -->
+  <div class="live-clock-bar">
+    <div id="jam-live"></div>
+  </div>
+
+  <!-- 3. Tajuk Halaman -->
+  <div class="header">
+    <div>
+      <h1 data-key="game_title">Game Zone</h1>
+      <div class="role" data-key="game_subtitle">Mini games & interactive projects</div>
+    </div>
+  </div>
+
+  <!-- 4. Ruang Untuk Letak Game Nanti -->
+  <h2 data-key="game_section_title">Available Games</h2>
+  <div id="game-container" style="background-color: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 40px 20px; text-align: center; margin-top: 12px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);">
+    <p style="font-size: 16px; color: #1e3a8a; font-weight: 600;">Coming Soon...</p>
+    <p style="color: #475569;">Letak kod game / canvas / iframe kau di dalam bahagian <code>#game-container</code> ini nanti.</p>
+  </div>
+
+  <!-- 5. Footer di Bahagian Paling Bawah -->
+  <div id="footer">
+    <p>Copyright &copy; Alif'ImranAzahari (2026/2027). All Rights Reserved.</p>
+  </div>
+
+  <!-- 6. Skrip Jam Live, Nav Active & Tukar Bahasa -->
+  <script src="clock.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Muhammad Alif 'Imran</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+  <!-- 2. Bar Navigasi -->
+  <nav id="navbar">
+    <div class="nav-links">
+      <a href="home.html" data-key="nav_home">Home</a>
+      <a href="myresumeIndex.html" class="active" data-key="nav_about">About</a>
+      <a href="game.html" data-key="nav_game">Game</a>
+      <a href="labwork.html" data-key="nav_labwork">Labwork</a>
+      <a href="feedback.html" data-key="nav_feedback">Feedback</a>
+      <a href="gallery.html" data-key="nav_gallery">Gallery</a>
+    </div>
+  </nav>
+
+  <!-- 3. Jam Live -->
+  <div class="live-clock-bar">
+    <div id="jam-live"></div>
+  </div>
+  
+  <!-- 4. Profile Header -->
+  <div class="header">
+    <img src="gambarFormal.jpg" alt="Passport Photo" class="passport-photo">
+    <div>
+      <h1>MUHAMMAD ALIF 'IMRAN BIN AZAHARI</h1>
+      <div class="role" data-key="role">Diploma in Information Technology</div>
+      <div class="role">28DIT26F1019</div>
+      <p data-key="bio">
+        IT student focused on software development, computer networking, and system design. Driven to build reliable software solutions and explore modern Web technologies.
+      </p>
+    </div>
+  </div>
+  
+  <!-- 5. Personal Details -->
+  <h2 data-key="personal_title">Personal Details</h2>
+  <ul>
+    <li><b data-key="age_label">AGE:</b> <span data-key="age_val">18 Years Old</span></li>
+    <li><b data-key="loc_label">LOCATION:</b> Hulu Langat, Selangor</li>
+    <li><b data-key="lang_label">LANGUAGES:</b> <span data-key="lang_val">Bahasa Melayu, English</span></li>
+  </ul>
+
+  <!-- 6. Education -->
+  <h2 data-key="edu_title">Education</h2>
+  <p><b data-key="edu_course">Diploma in Information Technology (Digital Technology)</b></p>
+  <p>Politeknik METrO Kuala Lumpur (PMKL)</p>
+
+  <!-- 7. Butang Navigasi Bawah -->
+  <div class="button-group">
+    <a href="home.html" class="btn btn-back" data-key="btn_back">Back</a>
+    <a href="moreInformation.html" class="btn btn-more" data-key="btn_more">More Information</a>
+    <a href="favouriteSong.html" class="btn btn-extra" data-key="btn_extra">Extra Information</a>
+  </div>
+
+  <!-- 8. Footer di Bahagian Paling Bawah (Kekal BI) -->
+  <div id="footer">
+    <p>Copyright &copy; Alif'ImranAzahari (2026/2027). All Rights Reserved.</p>
+  </div>
+
+  <!-- 9. Skrip Jam Live, Pop-Up, Nav Active & Tukar Bahasa -->
+  <script src="clock.js"></script>
+
+</body>
+</html>

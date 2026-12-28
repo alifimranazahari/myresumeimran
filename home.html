@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Muhammad Alif 'Imran</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. Kotak Pop-Up Selamat Datang -->
+  <div id="welcomePopup" class="popup-overlay">
+    <div class="popup-box">
+      <h3 data-key="popup_title">Welcome! 👋</h3>
+      <p data-key="popup_desc">Thank you for visiting the official resume website of <strong>Alif'ImranAzahari</strong>.</p>
+      <button id="closePopup" class="btn btn-more" data-key="popup_btn" onclick="tutupPopup()">Continue</button>
+    </div>
+  </div>
+
+  <!-- 2. Bar Navigasi -->
+  <nav id="navbar">
+    <div class="nav-links">
+      <a href="home.html" class="active" data-key="nav_home">Home</a>
+      <a href="myresumeIndex.html" data-key="nav_about">About</a>
+      <a href="game.html" data-key="nav_game">Game</a>
+      <a href="labwork.html" data-key="nav_labwork">Labwork</a>
+      <a href="feedback.html" data-key="nav_feedback">Feedback</a>
+      <a href="gallery.html" data-key="nav_gallery">Gallery</a>
+    </div>
+  </nav>
+
+  <!-- 3. Jam Live -->
+  <div class="live-clock-bar">
+    <div id="jam-live"></div>
+  </div>
+
+  <!-- 4. Hero Card (Kotak Utama Atas) -->
+  <section class="hero-card">
+    <span class="hero-badge" data-key="home_badge">IT Student • PMKL</span>
+    <h1 class="hero-title">MUHAMMAD ALIF 'IMRAN BIN AZAHARI</h1>
+    <p class="hero-subtitle" data-key="home_subtitle">
+      Welcome to my personal portfolio & resume website. Exploring software development, computer networking, and modern web technologies.
+    </p>
+
+  </section>
+
+  <!-- 5. Grid 4 Kotak Navigasi Pantas -->
+  <h2 data-key="home_explore_title">Explore My Site</h2>
+  <div class="home-grid">
+    <a href="myresumeIndex.html" class="home-card">
+      <div class="home-card-icon">👤</div>
+      <div class="home-card-body">
+        <h3 data-key="nav_about">About</h3>
+        <p data-key="card_about_desc">Personal profile, background, and education details.</p>
+      </div>
+    </a>
+
+    <a href="game.html" class="home-card">
+      <div class="home-card-icon">🎮</div>
+      <div class="home-card-body">
+        <h3 data-key="nav_game">Game</h3>
+        <p data-key="card_game_desc">Mini-games and interactive projects coming soon.</p>
+      </div>
+    </a>
+
+    <a href="labwork.html" class="home-card">
+      <div class="home-card-icon">💻</div>
+      <div class="home-card-body">
+        <h3 data-key="nav_labwork">Labwork</h3>
+        <p data-key="card_lab_desc">Practical labs, coding exercises, and assignments.</p>
+      </div>
+    </a>
+
+    <a href="gallery.html" class="home-card">
+      <div class="home-card-icon">📸</div>
+      <div class="home-card-body">
+        <h3 data-key="nav_gallery">Gallery</h3>
+        <p data-key="card_gallery_desc">Photo collection, memories, and random shots.</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- 6. Kotak Focus Areas -->
+  <h2 data-key="home_focus_title">Focus Areas</h2>
+  <div class="skills-box">
+    <div class="skills-row">
+      <span class="skill-pill">HTML & CSS</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">Computer Networking</span>
+      <span class="skill-pill">System Design</span>
+      <span class="skill-pill">Software Development</span>
+    </div>
+  </div>
+
+  <!-- 7. Footer -->
+  <div id="footer">
+    <p>Copyright &copy; Alif'ImranAzahari (2026/2027). All Rights Reserved.</p>
+  </div>
+
+  <!-- 8. Skrip -->
+  <script src="clock.js"></script>
+
+</body>
+</html>
