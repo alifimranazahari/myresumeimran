@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Arena: Overdrive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="arena-wrapper">
+    <canvas id="gameCanvas" width="1000" height="600"></canvas>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-left">
+        <div class="stat">
+          <span class="label">SCORE</span>
+          <span id="score" class="value cyan">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">WAVE</span>
+          <span id="wave" class="value yellow">1</span>
+        </div>
+        <div class="stat">
+          <span class="label">COMBO</span>
+          <span id="combo" class="value pink">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="bar-wrap">
+          <span class="label">HP</span>
+          <div class="bar"><div id="hp-bar" class="fill hp"></div></div>
+        </div>
+        <div class="bar-wrap">
+          <span class="label">EMP [E]</span>
+          <div class="bar"><div id="emp-bar" class="fill emp"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="overlay">
+      <h1 class="glitch">CYBER ARENA</h1>
+      <div class="subtitle">OVERDRIVE</div>
+      <div class="controls-guide">
+        <span><b>WASD / Arrows</b> Move</span>
+        <span><b>Mouse</b> Aim & Auto-Fire</span>
+        <span><b>SPACE</b> Dash (Invincible)</span>
+        <span><b>E / Right Click</b> EMP Shockwave</span>
+      </div>
+      <button class="btn-play" onclick="startGame()">START BATTLE</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="overlay hidden">
+      <h1 class="danger">SYSTEM OVERLOAD</h1>
+      <p class="final-stats">
+        Final Score: <b id="finalScore" class="cyan">0</b> &nbsp;|&nbsp;
+        Wave: <b id="finalWave" class="yellow">1</b> &nbsp;|&nbsp;
+        High Score: <b id="highScore" class="pink">0</b>
+      </p>
+      <button class="btn-play" onclick="startGame()">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

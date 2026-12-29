@@ -92,3 +92,8 @@ function tutupLightbox() {
     lightbox.classList.remove("show");
   }
 }
+
+function kemaskiniButangTema(isDark) {
+  const btn = document.getElementById("toggleTema");
+  if (btn) btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+}

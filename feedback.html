@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Conclusion | Alif'ImranAzahari</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="styles.css">
-
 </head>
 <body>
 
-  <!-- 2. Bar Navigasi -->
+  <!-- 1. Bar Navigasi -->
   <nav id="navbar">
     <div class="nav-links">
-      <a href="home.html" class="active" data-key="nav_home">Home</a>
+      <a href="home.html" data-key="nav_home">Home</a>
       <a href="myresumeIndex.html" data-key="nav_about">About</a>
       <a href="game.html" data-key="nav_game">Game</a>
       <a href="labwork.html" data-key="nav_labwork">Labwork</a>
-      <a href="feedback.html" data-key="nav_feedback">Feedback</a>
+      <a href="feedback.html" class="active" data-key="nav_feedback">Feedback</a>
       <a href="gallery.html" data-key="nav_gallery">Gallery</a>
     </div>
   </nav>
@@ -44,12 +44,32 @@
   <p data-key="forward_desc">
     I am excited to bring my dedication, adaptability, and technical skills into a dynamic team environment. Feel free to reach out if you would like to connect, collaborate, or discuss future opportunities.
   </p>
-  
-    <div class="button-group">
-    <a href="https://forms.gle/DpHZdoodLQb7rwbW7" class="btn btn-more">Feedback</a>
+
+  <div class="button-group">
+    <a href="https://forms.gle/DpHZdoodLQb7rwbW7" target="_blank" rel="noopener noreferrer" class="btn btn-more">Feedback</a>
   </div>
 
-  <!-- 6. Footer (Kekal BI) -->
+  <!-- 5. Contact Section -->
+  <section class="content-card contact-section">
+    <h2>Contact Me</h2>
+    <p class="contact-sub">Feel free to reach out through any of the platforms below.</p>
+    <div class="contact-grid">
+      <a href="https://wa.me/60132264336" target="_blank" rel="noopener noreferrer" class="contact-card whatsapp">
+        <i class="bi bi-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+      <a href="https://www.instagram.com/a1ip_1mran?bqrl=a3NiaGZ1NGQ1OTNs" target="_blank" rel="noopener noreferrer" class="contact-card instagram">
+        <i class="bi bi-instagram"></i>
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.tiktok.com/@aobngv?_r=1&_t=ZS-9CUI5GPVkV2" target="_blank" rel="noopener noreferrer" class="contact-card tiktok">
+        <i class="bi bi-tiktok"></i>
+        <span>TikTok</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. Footer -->
   <div id="footer">
     <p>Copyright &copy; Alif'ImranAzahari (2026/2027). All Rights Reserved.</p>
   </div>
@@ -87,13 +107,15 @@
     function tukarBahasa(bahasa) {
       document.querySelectorAll('[data-key]').forEach(elemen => {
         const kunci = elemen.getAttribute('data-key');
-        if (kamus[bahasa][kunci]) {
+        if (kamus[bahasa] && kamus[bahasa][kunci]) {
           elemen.innerHTML = kamus[bahasa][kunci];
         }
       });
 
-      document.getElementById('btn-en').classList.toggle('active-lang', bahasa === 'en');
-      document.getElementById('btn-ms').classList.toggle('active-lang', bahasa === 'ms');
+      const btnEn = document.getElementById('btn-en');
+      const btnMs = document.getElementById('btn-ms');
+      if (btnEn) btnEn.classList.toggle('active-lang', bahasa === 'en');
+      if (btnMs) btnMs.classList.toggle('active-lang', bahasa === 'ms');
 
       localStorage.setItem('bahasaPilihan', bahasa);
     }

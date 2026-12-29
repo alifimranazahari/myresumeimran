@@ -29,24 +29,97 @@
   <div class="header">
     <div>
       <h1 data-key="game_title">Game Zone</h1>
-      <div class="role" data-key="game_subtitle">Mini games & interactive projects</div>
+      <div class="role" data-key="game_subtitle">Mini games &amp; interactive projects</div>
     </div>
   </div>
 
-  <!-- 4. Ruang Untuk Letak Game Nanti -->
+  <!-- 4. Console Hub -->
   <h2 data-key="game_section_title">Available Games</h2>
-  <div id="game-container" style="background-color: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 40px 20px; text-align: center; margin-top: 12px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);">
-    <p style="font-size: 16px; color: #1e3a8a; font-weight: 600;">Coming Soon...</p>
-    <p style="color: #475569;"> <code></code> Very Soon!!!.</p>
-  </div>
+  <section class="game-hub">
+    <div class="game-tabs" role="tablist" aria-label="Game selector">
+      <button class="game-tab active" data-src="tangkap-buah/index.html" data-title="Game Tangkap Buah" data-desc="Classic reflex catch build" data-height="540">
+        Tangkap Buah
+      </button>
+      <button class="game-tab" data-src="cyber-arena/index.html" data-title="Cyber Arena: Overdrive" data-desc="Wave survival with EMP shockwave" data-height="550">
+        Cyber Arena
+      </button>
+      <button class="game-tab" data-src="memory-matrix/index.html" data-title="Memory Matrix" data-desc="Pattern recall &amp; cognitive grid" data-height="500">
+        Memory Matrix
+      </button>
+      <button class="game-tab" data-src="gravity-shift/index.html" data-title="Neon Gravity Shift" data-desc="Gravity-flip hazard runner" data-height="520">
+        Gravity Shift
+      </button>
+    </div>
 
-  <!-- 5. Footer di Bahagian Paling Bawah -->
+    <div class="console-panel" style="max-width: 960px; margin: 0 auto;">
+      <div class="console-topbar">
+        <div class="console-meta">
+          <h3 id="active-game-title">Game Tangkap Buah</h3>
+          <span id="active-game-desc">Classic reflex catch build</span>
+        </div>
+        <div class="console-actions">
+          <button class="console-btn" type="button" onclick="reloadGame()">Reset</button>
+          <button class="console-btn" type="button" onclick="openFullscreen('game-frame')">Full Screen &#x26F6;</button>
+        </div>
+      </div>
+
+      <div class="console-stage">
+        <iframe
+          id="game-frame"
+          src="tangkap-buah/index.html"
+          height="540"
+          style="max-width: 880px;"
+          allowfullscreen
+          loading="lazy"
+          title="Active Game"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Footer -->
   <div id="footer">
     <p>Copyright &copy; Alif'ImranAzahari (2026/2027). All Rights Reserved.</p>
   </div>
 
   <!-- 6. Skrip Jam Live, Nav Active & Tukar Bahasa -->
   <script src="clock.js"></script>
+
+  <!-- 7. Skrip Console Hub & Full Screen -->
+  <script>
+    const frame = document.getElementById("game-frame");
+    const titleEl = document.getElementById("active-game-title");
+    const descEl = document.getElementById("active-game-desc");
+    const tabs = document.querySelectorAll(".game-tab");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        frame.src = tab.dataset.src;
+        frame.height = tab.dataset.height || 540;
+        titleEl.textContent = tab.dataset.title;
+        descEl.innerHTML = tab.dataset.desc;
+      });
+    });
+
+    function reloadGame() {
+      frame.src = frame.src;
+    }
+
+    function openFullscreen(frameId) {
+      const elem = document.getElementById(frameId);
+      if (!elem) return;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+    }
+  </script>
 
 </body>
 </html>
