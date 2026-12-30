@@ -59,9 +59,24 @@ ul li { background: #fff; border: 3px solid var(--ink); box-shadow: 4px 4px 0 va
 /* Butang */
 .button-group { max-width: 960px; margin: 28px auto; padding: 0 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .btn, .console-btn, .game-tab { border: 3px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); font-family: inherit; font-weight: 800; cursor: pointer; transition: .12s; }
-.btn { display: inline-flex; padding: 10px 22px; font-size: .95rem; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; font-size: .95rem; }
 .btn-more { background: var(--yellow); }
 .btn:hover, .console-btn:hover, .game-tab:hover { background: var(--green); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+/* Butang Feedback & Petunjuk */
+.feedback-btn { padding: 14px 26px; font-size: 1.05rem; box-shadow: 6px 6px 0 var(--ink); }
+.feedback-btn i { font-size: 1.15rem; }
+.feedback-btn:hover { background: var(--green); transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+.feedback-hint {
+  flex: 0 0 100%;
+  text-align: center;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: .88rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--ink);
+}
 
 /* Kad */
 .home-grid, .gallery-grid, .lab-list { max-width: 960px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 22px; }
