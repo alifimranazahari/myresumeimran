@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Shooter</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="win">
+  <div class="bar"><span>shooter.exe</span><span>● ● ●</span></div>
+  <div class="hud"><span>Score <b id="s">0</b></span><span>Lives <b id="l">5</b></span><span>Best <b id="h">0</b></span></div>
+  <div class="stage">
+    <canvas id="c" width="960" height="600"></canvas>
+    <div id="menu">
+      <h1 id="title">Easy Shooter</h1>
+      <p id="msg">Your ship shoots by itself. Just move and blast the blocks.<br>You lose a life when a block reaches the bottom or hits you.</p>
+      <p>Mouse, arrows or A / D to move. Phone: drag.</p>
+      <button id="go">Start game</button>
+    </div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

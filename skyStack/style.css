@@ -1,0 +1,21 @@
+* { margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #161032;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  display: block;
+  width: min(100vw, 100vh * 900 / 506);
+  height: auto;
+  touch-action: none;
+  cursor: pointer;
+}

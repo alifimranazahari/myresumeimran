@@ -1,145 +1,98 @@
-const gridEl = document.getElementById('grid');
-const levelEl = document.getElementById('level');
-const scoreEl = document.getElementById('score');
-const livesEl = document.getElementById('lives');
-const statusText = document.getElementById('status-text');
-const startBtn = document.getElementById('start-btn');
+// Pictures come from your website's "images" folder
+const gambar = [['ular','🐍'],['scuba','🤿'],['firedrill2','🚒'],['DIT','🎓'],['friends','👫'],['friends2','💖'],['poli','🏫'],['bangi','🎡']];
+const $ = id => document.getElementById(id);
+let dibuka, pasangan, cuba, masa, jam;
 
-let level = 1;
-let score = 0;
-let lives = 3;
-let gridSize = 3;
-let pattern = [];
-let playerPicks = [];
-let isShowing = false;
-let gameActive = false;
+// Preload the pictures
+const simpanan = gambar.map(([nama]) => { const i = new Image(); i.src = `../images/${nama}.jpeg`; return i; });
 
-function updateHUD() {
-  levelEl.textContent = level;
-  scoreEl.textContent = score;
-  livesEl.textContent = '❤️'.repeat(Math.max(0, lives));
+// Flip a card: shrink, swap content, grow
+async function pusing(kad, tukar) {
+  await kad.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).finished;
+  tukar();
+  kad.getAnimations().forEach(a => a.cancel());
+  kad.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 160, easing: 'ease-out' });
 }
 
-function getGridSize(lvl) {
-  if (lvl <= 2) return 3; // 3x3
-  if (lvl <= 6) return 4; // 4x4
-  return 5;               // 5x5
-}
+let preview;
 
-function startGame() {
-  level = 1;
-  score = 0;
-  lives = 3;
-  gameActive = true;
-  startBtn.disabled = true;
-  startBtn.textContent = 'PLAYING...';
-  updateHUD();
-  nextRound();
-}
-
-function nextRound() {
-  gridSize = getGridSize(level);
-  const totalTiles = gridSize * gridSize;
-  const patternCount = Math.min(totalTiles - 2, 3 + Math.floor(level * 0.8));
-
-  pattern = [];
-  playerPicks = [];
-
-  // Pick random tiles for the pattern
-  while (pattern.length < patternCount) {
-    const rand = Math.floor(Math.random() * totalTiles);
-    if (!pattern.includes(rand)) pattern.push(rand);
-  }
-
-  buildGrid(gridSize);
-  showPattern();
-}
-
-function buildGrid(size) {
-  gridEl.innerHTML = '';
-  gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-
-  for (let i = 0; i < size * size; i++) {
-    const tile = document.createElement('div');
-    tile.classList.add('tile');
-    tile.dataset.index = i;
-    tile.addEventListener('click', () => handleTileClick(tile, i));
-    gridEl.appendChild(tile);
-  }
-}
-
-function showPattern() {
-  isShowing = true;
-  statusText.style.color = '#38bdf8';
-  statusText.textContent = 'Watch the neon pattern...';
-
-  const tiles = document.querySelectorAll('.tile');
-  const showDuration = Math.max(700, 1400 - level * 55);
-
-  setTimeout(() => {
-    pattern.forEach(idx => tiles[idx].classList.add('active'));
-
-    setTimeout(() => {
-      pattern.forEach(idx => tiles[idx].classList.remove('active'));
-      isShowing = false;
-      statusText.style.color = '#4ade80';
-      statusText.textContent = `Your turn! Find ${pattern.length} tiles.`;
-    }, showDuration);
-  }, 500);
-}
-
-function handleTileClick(tile, index) {
-  if (!gameActive || isShowing || playerPicks.includes(index)) return;
-
-  if (pattern.includes(index)) {
-    tile.classList.add('correct');
-    playerPicks.push(index);
-    score += 10;
-    updateHUD();
-
-    const remaining = pattern.length - playerPicks.length;
-    if (remaining > 0) {
-      statusText.textContent = `Correct! ${remaining} more ${remaining === 1 ? 'tile' : 'tiles'} left.`;
-    } else {
-      isShowing = true;
-      score += level * 20;
-      level++;
-      updateHUD();
-      statusText.style.color = '#facc15';
-      statusText.textContent = 'Great job! Getting ready for the next level...';
-      setTimeout(nextRound, 1100);
-    }
-  } else {
-    tile.classList.add('wrong');
-    lives--;
-    updateHUD();
-
-    if (lives <= 0) {
-      gameOver();
-    } else {
-      statusText.style.color = '#f43f5e';
-      statusText.textContent = 'Oops, wrong tile! Be careful.';
-      setTimeout(() => tile.classList.remove('wrong'), 450);
-    }
-  }
-}
-
-function gameOver() {
-  gameActive = false;
-  isShowing = true;
-  statusText.style.color = '#f43f5e';
-  statusText.textContent = `Game over! Final score: ${score} (Level ${level})`;
-  startBtn.disabled = false;
-  startBtn.textContent = 'PLAY AGAIN';
-
-  // Reveal the actual answer
-  const tiles = document.querySelectorAll('.tile');
-  pattern.forEach(idx => {
-    if (!playerPicks.includes(idx)) {
-      tiles[idx].classList.add('active');
-    }
+function mula() {
+  clearInterval(jam);
+  clearTimeout(preview);
+  jam = null; dibuka = []; pasangan = 0; cuba = 0; masa = 0;
+  $('cuba').textContent = 0; $('masa').textContent = 0;
+  $('rekod').textContent = localStorage.getItem('padanRekod') || '-';
+  $('tahniah')?.remove();
+  $('papan').innerHTML = '';
+  [...gambar, ...gambar].sort(() => Math.random() - 0.5).forEach(([nama, emoji]) => {
+    const kad = document.createElement('button');
+    kad.className = 'kad';
+    kad.textContent = '?';
+    kad.dataset.buka = 'ya'; // locked until Start
+    kad.onclick = () => buka(kad, nama, emoji);
+    kad.gambar = [nama, emoji];
+    $('papan').appendChild(kad);
   });
 }
 
-// Initial empty grid display
-buildGrid(3);
+// Show every card for 2 seconds, then flip them back
+function start() {
+  mula();
+  $('mula').textContent = 'Restart';
+  const kad = [...document.querySelectorAll('.kad')];
+  kad.forEach(k => {
+    const [nama, emoji] = k.gambar;
+    const img = new Image();
+    img.src = `../images/${nama}.jpeg`;
+    img.alt = nama;
+    img.onerror = () => img.replaceWith(emoji);
+    pusing(k, () => { k.replaceChildren(img); k.classList.add('buka'); });
+  });
+  preview = setTimeout(() => kad.forEach(k => pusing(k, () => {
+    k.textContent = '?';
+    k.classList.remove('buka');
+    delete k.dataset.buka;
+  })), 2000);
+}
+
+function buka(kad, nama, emoji) {
+  if (dibuka.length === 2 || kad.dataset.buka) return;
+  kad.dataset.buka = 'ya';
+  if (!jam) jam = setInterval(() => $('masa').textContent = ++masa, 1000);
+  const img = new Image();
+  img.src = `../images/${nama}.jpeg`;
+  img.alt = nama;
+  img.onerror = () => img.replaceWith(emoji);
+  const siap = pusing(kad, () => { kad.replaceChildren(img.complete && !img.naturalWidth ? emoji : img); kad.classList.add('buka'); });
+  dibuka.push({ kad, nama });
+  if (dibuka.length < 2) return;
+
+  $('cuba').textContent = ++cuba;
+  const [a, b] = dibuka;
+  if (a.nama === b.nama) {
+    siap.then(() => [a.kad, b.kad].forEach(k => {
+      k.classList.add('jadi');
+      k.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], 300);
+    }));
+    dibuka = [];
+    if (++pasangan === gambar.length) menang();
+  } else {
+    const semasa = dibuka;
+    setTimeout(() => {
+      if (dibuka !== semasa) return;
+      Promise.all(semasa.map(x => pusing(x.kad, () => { x.kad.textContent = '?'; x.kad.classList.remove('buka'); delete x.kad.dataset.buka; })))
+        .then(() => { if (dibuka === semasa) dibuka = []; });
+    }, 800);
+  }
+}
+
+function menang() {
+  clearInterval(jam);
+  const lama = Number(localStorage.getItem('padanRekod')) || Infinity;
+  if (cuba < lama) localStorage.setItem('padanRekod', cuba);
+  $('rekod').textContent = Math.min(cuba, lama);
+  setTimeout(() => $('papan').insertAdjacentHTML('afterend', '<p class="info" id="tahniah">You win! 🎉</p>'), 300);
+}
+
+$('mula').onclick = start;
+mula();
